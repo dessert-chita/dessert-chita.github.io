@@ -1,0 +1,34 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/12zzghlqdi8c5.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:"/_next/static/chunks/3_nhe67yhpr18.js"
+b:"/_next/static/chunks/2lf2qi4_-73f0.js"
+c:"/_next/static/chunks/1bt8u611w75l5.js"
+d:"/_next/static/chunks/44wx3pqcp998a.js"
+e:"/_next/static/chunks/16127vo47tbhe.js"
+f:"/_next/static/chunks/2l4wuitrqcsuq.js"
+10:"/_next/static/chunks/030dsb7w_j5pn.js"
+11:"/_next/static/chunks/35s_x2o0s8act.js"
+12:I[62642,["$a","$b","$c","$d","$e","$f","$10","$11"],"CartView"]
+13:I[97367,["$3"],"OutletBoundary"]
+14:"$Sreact.suspense"
+17:"ViewportBoundary"
+18:I[97367,["$3"],"$17"]
+19:"MetadataBoundary"
+1a:I[97367,["$3"],"$19"]
+1b:I[27201,["$3"],"IconMark"]
+:HL["/_next/static/chunks/1wf4qg36wcqbc.css","style"]
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"iK1y0G_page","children":[["$","h1",null,{"className":"iK1y0G_title","children":["Ваша ",["$","span",null,{"className":"iK1y0G_hand","children":"корзина"}]]}],["$","$L12",null,{}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1wf4qg36wcqbc.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/030dsb7w_j5pn.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/35s_x2o0s8act.js","async":true}]],["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":"$@16","v":null,"s":"$8"}}]]
+1:[["children",{"s":"cart","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f8f0e3","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#241711","media":"(prefers-color-scheme: dark)"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Корзина · Dessert.Chita"}],["$","meta","1",{"name":"description","content":"Домашние бенто-торты с надписями, праздничные торты и трайфлы ручной работы в Чите."}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","meta","3",{"property":"og:title","content":"Корзина · Dessert.Chita"}],["$","meta","4",{"property":"og:description","content":"Домашние бенто-торты с надписями, праздничные торты и трайфлы ручной работы в Чите."}],["$","meta","5",{"property":"og:site_name","content":"Dessert.Chita"}],["$","meta","6",{"property":"og:locale","content":"ru_RU"}],["$","meta","7",{"property":"og:image","content":"https://dessert-chita.github.io/opengraph-image.jpg?opengraph-image.1wmx8r8j6jljz.jpg"}],["$","meta","8",{"property":"og:image:type","content":"image/jpeg"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:image:alt","content":"Торты и бенто на заказ Dessert.Chita в Чите: бенто с надписью и розовый торт с розами"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"Корзина · Dessert.Chita"}],["$","meta","15",{"name":"twitter:description","content":"Домашние бенто-торты с надписями, праздничные торты и трайфлы ручной работы в Чите."}],["$","meta","16",{"name":"twitter:image","content":"https://dessert-chita.github.io/opengraph-image.jpg?opengraph-image.1wmx8r8j6jljz.jpg"}],["$","meta","17",{"name":"twitter:image:alt","content":"Торты и бенто на заказ Dessert.Chita в Чите: бенто с надписью и розовый торт с розами"}],["$","meta","18",{"name":"twitter:image:type","content":"image/jpeg"}],["$","meta","19",{"name":"twitter:image:width","content":"1200"}],["$","meta","20",{"name":"twitter:image:height","content":"630"}],["$","link","21",{"rel":"icon","href":"/icon.svg?icon.1tqksro7ho9lz.svg","sizes":"any","type":"image/svg+xml"}],["$","link","22",{"rel":"apple-touch-icon","href":"/apple-icon.png?apple-icon.3bxrtonie0snp.png","sizes":"180x180","type":"image/png"}],["$","$L1b","23",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$8"}},"u":"$@1d","b":"6lTlOYr47wWV-i_YChIaa"}
+15:null
+1d:true
+8:300
+8:C
+6:"$undefined"
+1c:"$undefined"
+16:"$undefined"

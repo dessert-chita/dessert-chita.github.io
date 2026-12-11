@@ -1,0 +1,302 @@
+# Настройки админки (Sveltia CMS): https://sveltiacms.app/docs
+#
+# Как это работает: админка не хранит данные у себя. Она меняет файлы в папке content/
+# прямо в репозитории на GitHub, а GitHub Actions после каждой правки пересобирает сайт.
+# Язык админки выбирается сам — по языку браузера (русский есть).
+
+backend:
+  name: github
+  repo: annamariat/dessert-chita
+  branch: main
+  # Вход только по ключу GitHub (токену) — так не нужен свой сервер для входа
+  auth_methods: [token]
+  commit_messages:
+    create: 'content: добавлено «{{slug}}» ({{collection}})'
+    update: 'content: изменено «{{slug}}» ({{collection}})'
+    delete: 'content: удалено «{{slug}}» ({{collection}})'
+    uploadMedia: 'content: загружено фото {{path}}'
+    updateMedia: 'content: заменено фото {{path}}'
+    deleteMedia: 'content: удалено фото {{path}}'
+
+# Все фото лежат в src/assets/photos — оттуда их берёт сайт
+media_folder: /src/assets/photos
+public_folder: /src/assets/photos
+
+# Фото с телефона бывают по 5–10 МБ: перед загрузкой админка сама уменьшит их и сожмёт
+media_libraries:
+  all:
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 1600
+        height: 1600
+
+# Пустые необязательные поля не записываем в файл вовсе
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  # ---------- Каталог ----------
+  - name: products
+    label: Торты и десерты
+    label_singular: торт или десерт
+    description: Всё, что есть в каталоге. Порядок можно менять перетаскиванием.
+    folder: /content/products
+    format: json
+    identifier_field: title
+    summary: '{{title}}'
+    reorder:
+      key: order
+    fields:
+      - { name: title, label: Название, widget: string, hint: 'Например: Торт «Медовик»' }
+      - name: category
+        label: Раздел каталога
+        widget: select
+        options:
+          - { label: Бенто-торты, value: bento }
+          - { label: Торты, value: cake }
+          - { label: Десерты, value: dessert }
+          - { label: К празднику, value: seasonal }
+      - name: image
+        label: Фото
+        widget: image
+        hint: Лучше квадратное или вертикальное. Большие фото админка уменьшит сама.
+      - name: description
+        label: Описание
+        widget: text
+        hint: 1–2 предложения — что это за торт и для кого.
+      - name: priceFrom
+        label: Цена «от», ₽
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+        hint: Оставьте пустым — на сайте будет «Цена по запросу».
+      - name: inStock
+        label: Есть в наличии прямо сейчас, шт
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+        hint: Заполняйте, только если десерт уже готов. Пусто — делается под заказ.
+      - name: imagePosition
+        label: Сдвиг кадра (можно не трогать)
+        widget: string
+        required: false
+        hint: 'Если на карточке обрезалось важное: «50% 20%» — показать верх, «50% 80%» — низ.'
+      # ---------- Что внутри: торт в разрезе, состав, аллергены ----------
+      # ⚠️ Списки видов слоёв, форм и аллергенов продублированы
+      # в src/data/composition.ts и scripts/gen-content.mjs — меняйте вместе
+      - name: composition
+        label: Что внутри (торт в разрезе)
+        widget: object
+        required: false
+        collapsed: true
+        hint: Необязательно. Если не заполнить — на страничке торта просто не будет блока «Что внутри».
+        fields:
+          - name: shape
+            label: Форма разреза
+            widget: select
+            default: cake
+            options:
+              - { label: Торт, value: cake }
+              - { label: Стаканчик (трайфл), value: cup }
+              - { label: Кулич, value: kulich }
+              - { label: Пасха-пирамидка, value: pyramid }
+              - { label: Без рисунка разреза, value: none }
+          - name: layers
+            label: Слои — снизу вверх
+            label_singular: слой
+            widget: list
+            required: false
+            hint: Первый слой — самый нижний. Порядок можно менять перетаскиванием.
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Название слоя, widget: string, hint: 'Например: Шоколадный бисквит' }
+              - name: description
+                label: Пара слов о слое
+                widget: text
+                required: false
+                hint: Покажется, когда покупатель нажмёт на слой.
+              - name: look
+                label: Как выглядит на рисунке
+                widget: select
+                options:
+                  - { label: Светлый бисквит, value: vanilla-sponge }
+                  - { label: Шоколадный бисквит, value: choco-sponge }
+                  - { label: Белый крем, value: cream }
+                  - { label: Ягодная прослойка, value: berry-confit }
+                  - { label: Карамель, value: caramel }
+                  - { label: 'Орехи, хрустящий слой', value: nuts }
+                  - { label: Шоколадный мусс или крем, value: choco-mousse }
+                  - { label: Свежие ягоды, value: fresh-berries }
+                  - { label: Белое покрытие или глазурь, value: coat }
+                  - { label: 'Шоколад, ганаш', value: ganache }
+                  - { label: Сдобное тесто, value: dough }
+                  - { label: Тесто с изюмом, value: curd-dough }
+                  - { label: Заварной крем с ягодами, value: custard-berry }
+                  - { label: Творожная масса с цукатами, value: curd }
+              - name: size
+                label: Толщина
+                widget: select
+                default: 1.6
+                options:
+                  - { label: Очень тонкий (покрытие), value: 0.6 }
+                  - { label: Тонкий (прослойка), value: 1 }
+                  - { label: Средний (крем), value: 1.6 }
+                  - { label: Потолще (мусс), value: 2 }
+                  - { label: Толстый (бисквит), value: 3 }
+                  - { label: Очень толстый (тесто кулича), value: 6 }
+          - name: ingredients
+            label: Состав
+            label_singular: продукт
+            widget: list
+            required: false
+            field: { name: ingredient, label: Продукт, widget: string }
+            hint: 'По одному продукту в строке, например: мука пшеничная, яйца, сливки 33%.'
+          - name: allergens
+            label: Аллергены
+            widget: select
+            multiple: true
+            required: false
+            options:
+              - { label: 🥛 Молоко, value: milk }
+              - { label: 🥚 Яйца, value: eggs }
+              - { label: 🌾 Глютен, value: gluten }
+              - { label: 🌰 Орехи, value: nuts }
+              - { label: 🥜 Арахис, value: peanuts }
+              - { label: 🫘 Соя, value: soy }
+          - { name: weight, label: Вес, widget: string, required: false, hint: 'Например: 450–500 г, на 2–3 человек' }
+          - name: storage
+            label: Как хранить
+            widget: string
+            required: false
+            hint: 'Например: При +2…+6 °C, лучше съесть в течение 48 часов.'
+          - name: verified
+            label: Состав проверен
+            widget: boolean
+            default: false
+            hint: Поставьте галочку — и со странички исчезнет подпись «Состав примерный».
+      - { name: order, label: Порядок, widget: hidden }
+
+  # ---------- Галерея ----------
+  - name: gallery
+    label: Работы (галерея)
+    label_singular: работу
+    description: Фото готовых тортов для страницы «Работы».
+    folder: /content/gallery
+    format: json
+    identifier_field: caption
+    summary: '{{caption}}'
+    reorder:
+      key: order
+    fields:
+      - { name: caption, label: Подпись, widget: string, hint: 'Например: Бенто «Любимому папе»' }
+      - name: image
+        label: Фото
+        widget: image
+      - name: occasion
+        label: Повод
+        widget: select
+        options:
+          - { label: Для любимых, value: love }
+          - { label: Для мужчин, value: men }
+          - { label: Для папы, value: dad }
+          - { label: Для девушек, value: girls }
+          - { label: Для мамы, value: mom }
+          - { label: Детские, value: kids }
+          - { label: Свадьба, value: wedding }
+          - { label: Для коллег, value: work }
+          - { label: На любой праздник, value: any }
+          - { label: Десерты и выпечка, value: desserts }
+      - name: alt
+        label: Что на фото (для незрячих)
+        widget: text
+        required: false
+        hint: Опишите фото словами — его прочитает программа для незрячих. Пусто — возьмём подпись.
+      - name: imagePosition
+        label: Сдвиг кадра (можно не трогать)
+        widget: string
+        required: false
+      - { name: order, label: Порядок, widget: hidden }
+
+  # ---------- Отзывы ----------
+  - name: reviews
+    label: Отзывы
+    label_singular: отзыв
+    description: Отзывы показываются на главной как переписка в чате.
+    folder: /content/reviews
+    format: json
+    slug: '{{uuid_short}}'
+    summary: '{{messages}}'
+    reorder:
+      key: order
+    fields:
+      - name: messages
+        label: Сообщения
+        label_singular: сообщение
+        widget: list
+        hint: Если человек написал несколько сообщений подряд — добавьте каждое отдельно.
+        field: { name: message, label: Сообщение, widget: text }
+      - { name: date, label: Дата (необязательно), widget: string, required: false, hint: 'Например: 2 июня' }
+      - { name: time, label: Время (необязательно), widget: string, required: false, hint: 'Например: 17:59' }
+      - { name: order, label: Порядок, widget: hidden }
+
+  # ---------- Настройки сайта ----------
+  - name: settings
+    label: Настройки сайта
+    description: Цены конструктора бенто, начинки, контакты и своё объявление сверху сайта.
+    files:
+      - name: site
+        label: Цены, начинки и контакты
+        file: /content/settings.json
+        format: json
+        fields:
+          - name: bentoPrice
+            label: Бенто с надписью, ₽
+            widget: number
+            value_type: int
+            min: 1
+            hint: Цена в конструкторе «Собрать бенто». Не забудьте поменять и в карточке «Бенто с надписью» в разделе «Торты и десерты».
+          - name: bentoPhotoPrice
+            label: Бенто с надписью и фотопечатью, ₽
+            widget: number
+            value_type: int
+            min: 1
+            hint: Доплату за фотопечать сайт посчитает сам — это разница двух цен. Не забудьте поменять и в карточке «Бенто с фото».
+          - name: fillings
+            label: Начинки бенто
+            label_singular: начинку
+            widget: list
+            hint: Покупатель выбирает их в конструкторе. Первая в списке выбрана сразу.
+            field: { name: filling, label: Начинка, widget: string }
+          - name: maxHref
+            label: Ссылка на MAX
+            widget: string
+            hint: 'В MAX: профиль → «Поделиться» → скопировать ссылку. Начинается с https://max.ru/'
+          - name: telegramHref
+            label: Ссылка на Telegram
+            widget: string
+            hint: 'Вида https://t.me/ник (ник — без @)'
+          - { name: telegramName, label: Ник в Telegram, widget: string, hint: 'Например: @LesyaDmitrievna' }
+          - name: phone
+            label: Телефон (необязательно)
+            widget: string
+            required: false
+            hint: 'Если заполнить — появится на сайте, по нему можно будет позвонить. Например: +7 (914) 000-00-00'
+          - name: announcement
+            label: Своё объявление сверху сайта
+            widget: object
+            hint: Например, «Отпуск с 10 по 20 июля, заказы на эти даты не принимаю». Пока выключено — сверху сезонное объявление (Новый год, 14 февраля, 8 Марта, Пасха).
+            fields:
+              - { name: enabled, label: Показывать, widget: boolean, default: false }
+              - { name: emoji, label: Значок, widget: string, required: false, default: '📣', hint: 'Один смайлик, например 🌸 или 🏖' }
+              - { name: text, label: Текст, widget: text, required: false }
+              - { name: cta, label: Надпись на кнопке, widget: string, required: false, default: 'Подробнее' }
+              - name: href
+                label: Куда ведёт кнопка
+                widget: string
+                required: false
+                default: /catalog
+                hint: 'Страница сайта: /catalog — каталог, /constructor — конструктор, /gallery — работы, /about — о кондитере. Или полная ссылка https://…'
